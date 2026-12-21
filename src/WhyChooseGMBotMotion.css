@@ -1,0 +1,298 @@
+/* Cinematic motion layer, scoped to Why Choose GMBot AI. */
+.why-choose-section .why-choose-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.why-choose-section .why-choose-heading {
+  position: relative;
+  z-index: 1;
+}
+
+.why-choose-section .why-choose-heading h2 {
+  opacity: 1;
+  translate: none;
+}
+
+.why-choose-section .why-choose-heading h2 .why-heading-line,
+.why-choose-section .why-choose-heading h2 .why-heading-line .why-heading-word,
+.why-choose-section .why-choose-heading h2 .why-heading-highlight,
+.why-choose-section .why-choose-heading h2 .why-heading-word {
+  background: none;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+
+.why-choose-section .why-choose-heading h2 .why-heading-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 19px, 0) rotateX(11deg);
+  transform-origin: 50% 100%;
+  transition: background-position .9s ease;
+  transition-delay: var(--why-word-delay);
+}
+
+.why-choose-section .why-choose-heading h2 .why-heading-highlight {
+  white-space: nowrap;
+}
+
+.why-choose-section .why-choose-heading h2 .why-heading-highlight .why-heading-word {
+  background-image: linear-gradient(105deg, #2768ce 0%, #4d82e8 43%, #7654d6 75%, #2768ce 100%);
+  background-size: 240% 100%;
+  background-position: 100% 50%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.why-choose-section.why-choose-visible .why-choose-eyebrow {
+  animation: why-cinema-fade-up .6s cubic-bezier(.2, .75, .25, 1) .04s both;
+}
+
+.why-choose-section.why-choose-visible .why-heading-word {
+  animation: why-word-reveal .72s cubic-bezier(.18, .72, .22, 1) var(--why-word-delay) both;
+}
+
+.why-choose-section.why-choose-visible .why-heading-highlight .why-heading-word {
+  background-position: 0 50%;
+}
+
+.why-choose-section.why-choose-visible .why-choose-heading p {
+  animation: why-cinema-fade-up .65s cubic-bezier(.2, .75, .25, 1) 1.38s both;
+}
+
+@keyframes why-cinema-fade-up {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes why-word-reveal {
+  from { opacity: 0; transform: translate3d(0, 19px, 0) rotateX(11deg); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0); }
+}
+
+.why-choose-section .why-grid-light {
+  position: absolute;
+  z-index: 0;
+  top: 47%;
+  left: -8%;
+  width: 116%;
+  height: 230px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 28% 50%, #7fa7ff24, transparent 48%),
+    linear-gradient(108deg, transparent 5%, #93b0ff1b 39%, #b29aef20 64%, transparent 95%);
+  filter: blur(34px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-2%, 0, 0);
+  will-change: transform, opacity;
+}
+
+.why-choose-section.why-choose-visible .why-grid-light {
+  animation: why-beam-drift 18s ease-in-out .8s infinite alternate;
+}
+
+@keyframes why-beam-drift {
+  from { opacity: .42; transform: translate3d(-2%, 0, 0) scaleX(.98); }
+  to { opacity: .76; transform: translate3d(2%, 0, 0) scaleX(1.02); }
+}
+
+.why-choose-section .why-benefit-grid {
+  position: relative;
+  z-index: 1;
+  perspective: 1300px;
+  perspective-origin: 50% 45%;
+}
+
+.why-choose-section .why-benefit-card {
+  opacity: 0;
+  translate: 0 28px;
+  rotate: var(--why-entry-axis, x) var(--why-entry-angle, 6deg);
+  scale: .965;
+  transform-style: preserve-3d;
+  transition: transform .42s cubic-bezier(.2, .75, .2, 1), box-shadow .42s ease, border-color .35s ease;
+  transition-delay: 0ms;
+}
+
+.why-choose-section.why-choose-visible .why-benefit-card {
+  animation: why-cinematic-card-in .86s cubic-bezier(.18, .76, .2, 1) var(--why-delay) both;
+}
+
+@keyframes why-cinematic-card-in {
+  0% { opacity: 0; translate: 0 28px; rotate: var(--why-entry-axis, x) var(--why-entry-angle, 6deg); scale: .965; }
+  68% { opacity: 1; translate: 0 -2px; rotate: var(--why-entry-axis, x) 0deg; scale: 1.006; }
+  100% { opacity: 1; translate: 0 0; rotate: none; scale: 1; }
+}
+
+.why-choose-section .why-benefit-card:hover {
+  transform: perspective(1000px) rotateX(var(--why-rotate-x, 0deg)) rotateY(var(--why-rotate-y, 0deg)) translateY(-7px) scale(1.01);
+  border-color: #aabafa;
+  box-shadow: 0 18px 42px #344f971a, 0 0 25px #6388ef20, 0 0 34px #9269dc13;
+}
+
+.why-choose-section .why-benefit-card::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(190px circle at var(--why-pointer-x, 50%) var(--why-pointer-y, 50%), #58b5ff, #9c79ed 45%, transparent 78%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.why-choose-section .why-benefit-card:hover::before { opacity: .92; }
+
+.why-choose-section .why-card-number,
+.why-choose-section .why-icon-wrap,
+.why-choose-section .why-benefit-card h3,
+.why-choose-section .why-benefit-card p {
+  z-index: 2;
+}
+
+.why-choose-section .why-card-glow {
+  z-index: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  background: radial-gradient(250px circle at var(--why-pointer-x, 50%) var(--why-pointer-y, 50%), #89baff20, #bea5f012 42%, transparent 75%);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.why-choose-section .why-benefit-card:hover .why-card-glow { opacity: 1; }
+
+.why-choose-section .why-card-sheen {
+  position: absolute;
+  z-index: 1;
+  top: -20%;
+  bottom: -20%;
+  left: -58%;
+  width: 43%;
+  background: linear-gradient(105deg, transparent 0%, #ffffff05 25%, #ffffff9c 50%, #c6dcff35 65%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  transform: skewX(-17deg);
+}
+
+.why-choose-section .why-benefit-card:hover .why-card-sheen {
+  animation: why-card-light-sweep .88s cubic-bezier(.18, .68, .25, 1) both;
+}
+
+@keyframes why-card-light-sweep {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) skewX(-17deg); }
+  35% { opacity: .56; }
+  100% { opacity: 0; transform: translate3d(390%, 0, 0) skewX(-17deg); }
+}
+
+.why-choose-section .why-icon-wrap::after {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid currentColor;
+  border-radius: 17px;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 0 13px currentColor;
+}
+
+.why-choose-section.why-choose-visible .why-icon-wrap::after {
+  animation: why-icon-ring .75s ease-out calc(var(--why-delay) + 180ms) both;
+}
+
+.why-choose-section .why-icon-wrap svg {
+  transform-origin: 50% 60%;
+}
+
+.why-choose-section.why-choose-visible .why-icon-wrap svg {
+  animation: why-icon-arrive .56s cubic-bezier(.2, .75, .25, 1) calc(var(--why-delay) + 100ms) both;
+}
+
+@keyframes why-icon-arrive {
+  from { opacity: 0; transform: rotate(-14deg) scale(.62); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
+
+@keyframes why-icon-ring {
+  0% { opacity: 0; transform: scale(.78); }
+  40% { opacity: .4; }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+
+.why-choose-section .why-benefit-card:hover .why-icon-wrap {
+  transform: scale(1.09);
+  box-shadow: 0 8px 22px #596cdb30, 0 0 15px #7569df1a;
+}
+
+@media (max-width: 900px) {
+  .why-choose-section { padding: 78px 5% 84px; }
+  .why-choose-section .why-grid-light { top: 48%; }
+}
+
+@media (max-width: 560px) {
+  .why-choose-section { padding: 66px 5% 70px; }
+  .why-choose-heading { margin-bottom: 29px; }
+  .why-choose-section .why-choose-heading h2 { letter-spacing: -1.1px; }
+  .why-choose-heading p { font-size: 13px; }
+  .why-benefit-grid { grid-template-columns: 1fr; gap: 12px; }
+  .why-benefit-card { min-height: 0; padding: 19px; }
+  .why-icon-wrap { width: 43px; height: 43px; margin-bottom: 16px; }
+  .why-choose-section .why-grid-light { top: 43%; height: 300px; filter: blur(42px); }
+  .why-choose-section.why-choose-visible .why-benefit-card {
+    animation: why-cinematic-card-in .86s cubic-bezier(.18, .76, .2, 1) var(--why-delay) both;
+  }
+}
+
+@media (min-width: 561px) {
+  .why-choose-section.why-choose-visible .why-benefit-card {
+    animation-name: why-cinematic-card-in, why-card-float;
+    animation-duration: .86s, 10s;
+    animation-timing-function: cubic-bezier(.18, .76, .2, 1), ease-in-out;
+    animation-delay: var(--why-delay), calc(var(--why-delay) + 1s);
+    animation-fill-mode: both, none;
+    animation-iteration-count: 1, infinite;
+  }
+}
+
+@keyframes why-card-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -1.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-choose-section .why-choose-orb,
+  .why-choose-section .why-grid-light,
+  .why-choose-section .why-choose-eyebrow,
+  .why-choose-section .why-heading-word,
+  .why-choose-section .why-choose-heading p,
+  .why-choose-section .why-benefit-card,
+  .why-choose-section .why-icon-wrap svg,
+  .why-choose-section .why-icon-wrap::after,
+  .why-choose-section .why-card-sheen {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .why-choose-section .why-choose-eyebrow,
+  .why-choose-section .why-heading-word,
+  .why-choose-section .why-choose-heading p,
+  .why-choose-section .why-benefit-card { opacity: 1; }
+
+  .why-choose-section .why-choose-heading h2 .why-heading-word { opacity: 1; transform: none; transition: none; }
+  .why-choose-section .why-choose-heading h2 .why-heading-highlight .why-heading-word { background-position: 0 50%; }
+  .why-choose-section .why-heading-word { translate: none; rotate: none; scale: 1; transform: none; }
+  .why-choose-section .why-benefit-card { translate: none; rotate: none; scale: 1; transform: none; }
+  .why-choose-section .why-icon-wrap svg { opacity: 1; transform: none; }
+  .why-choose-section .why-benefit-card:hover .why-icon-wrap { transform: none; }
+  .why-choose-section .why-icon-wrap::after { opacity: 0; transform: none; }
+  .why-choose-section .why-benefit-card:hover { transform: none; }
+}

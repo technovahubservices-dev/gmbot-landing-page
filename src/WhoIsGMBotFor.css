@@ -1,0 +1,182 @@
+.who-gmbot-section {
+  position: relative;
+  overflow: hidden;
+  padding: 94px 7% 102px;
+  background: linear-gradient(150deg, #f4f7ff 0%, #ffffff 50%, #f6f4ff 100%);
+  border-top: 1px solid #e8ecf7;
+}
+
+.who-gmbot-section::before,
+.who-gmbot-section::after {
+  position: absolute;
+  z-index: 0;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: #cad4ff;
+  content: "";
+  filter: blur(95px);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.who-gmbot-section::before { top: 100px; left: -210px; }
+.who-gmbot-section::after { right: -215px; bottom: 10px; background: #dbcbf8; }
+
+.who-gmbot-heading,
+.who-gmbot-grid {
+  position: relative;
+  z-index: 1;
+  max-width: 1260px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.who-gmbot-heading {
+  margin-bottom: 42px;
+  text-align: center;
+}
+
+.who-gmbot-eyebrow {
+  color: #4168cc;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.who-gmbot-heading h2 {
+  margin: 14px 0 11px;
+  color: #101d38;
+  font-size: clamp(32px, 4vw, 52px);
+  letter-spacing: -2px;
+  line-height: 1.16;
+}
+
+.who-gmbot-heading p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #758095;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.who-gmbot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.industry-card {
+  overflow: hidden;
+  border: 1px solid #e3e8f3;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 32px #2c45710b;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  transition-delay: var(--industry-delay), var(--industry-delay), var(--industry-delay);
+}
+
+.who-gmbot-visible .industry-card {
+  animation: industry-enter 0.62s cubic-bezier(.2,.7,.2,1) forwards;
+  animation-delay: var(--industry-delay);
+}
+
+@keyframes industry-enter {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.industry-card:hover {
+  z-index: 2;
+  border-color: #c9d4fa;
+  box-shadow: 0 20px 42px #2d4a841a;
+  transform: translateY(-6px);
+}
+
+.industry-image-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #edf1fb;
+}
+
+.industry-image-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(.2,.7,.2,1);
+}
+
+.industry-card:hover .industry-image-wrap img { transform: scale(1.055); }
+
+.industry-image-overlay {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, #121b3430);
+  pointer-events: none;
+}
+
+.industry-card-copy {
+  position: relative;
+  min-height: 156px;
+  padding: 19px 21px 20px;
+}
+
+.industry-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  margin-bottom: 11px;
+  border-radius: 8px;
+  color: #4965c6;
+  background: #eef2ff;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.industry-rose .industry-index { color: #a65b81; background: #fff0f5; }
+.industry-blue .industry-index { color: #397cbb; background: #edf7ff; }
+.industry-sand .industry-index { color: #a27744; background: #faf3e8; }
+.industry-mint .industry-index { color: #398c77; background: #eaf8f4; }
+.industry-peach .industry-index { color: #b66c4d; background: #fff1ea; }
+
+.industry-card h3 {
+  margin: 0 0 8px;
+  color: #172442;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.45px;
+}
+
+.industry-card p {
+  margin: 0;
+  color: #758095;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+@media (max-width: 900px) {
+  .who-gmbot-section { padding: 78px 5% 82px; }
+  .who-gmbot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+}
+
+@media (max-width: 560px) {
+  .who-gmbot-section { padding: 66px 5% 70px; }
+  .who-gmbot-heading { margin-bottom: 29px; }
+  .who-gmbot-heading h2 { letter-spacing: -1.2px; }
+  .who-gmbot-heading p { font-size: 13px; }
+  .who-gmbot-grid { grid-template-columns: 1fr; gap: 15px; max-width: 430px; }
+  .industry-card-copy { min-height: auto; padding: 16px 18px 19px; }
+  .industry-card h3 { font-size: 16px; }
+  .industry-card p { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .industry-card,
+  .industry-image-wrap img { transition: none; }
+  .who-gmbot-visible .industry-card { animation: none; opacity: 1; transform: none; }
+}
